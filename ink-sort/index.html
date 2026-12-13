@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1.0">
+<title>INK Sort</title>
+<meta name="description" content="A calm sorting puzzle for e-ink screens: pour letters of ink between bottles until each holds just one kind.">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="index.icon.png">
+<script>
+// Godot only starts in a secure context: move plain-http visits to https (localhost is exempt).
+if (location.protocol === 'http:' && !['localhost', '127.0.0.1'].includes(location.hostname)) {
+	location.replace('https:' + location.href.slice(5));
+}
+</script>
+<style>
+/* E-ink loader: tokens from docs/style-guide.html. No motion except the progress fill. */
+@font-face {
+	font-family: "Playpen Sans";
+	src: url("../fonts/PlaypenSans.woff2") format("woff2");
+	font-weight: 100 800;
+	font-display: swap;
+}
+:root {
+	--ink: #000000;
+	--graphite: #555555;
+	--paper: #ffffff;
+	--hand: "Playpen Sans", cursive;
+}
+html, body, #canvas { margin: 0; padding: 0; border: 0; }
+body {
+	background: var(--paper);
+	color: var(--ink);
+	overflow: hidden;
+	touch-action: none;
+}
+#canvas { display: block; }
+#canvas:focus { outline: none; }
+
+#status {
+	position: absolute;
+	inset: 0;
+	background: var(--paper);
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	gap: 24px;
+	padding: 0 16px;
+	font-family: var(--hand);
+	font-weight: 500;
+	text-align: center;
+}
+#status img { width: 112px; height: 112px; image-rendering: auto; }
+#status h1 { margin: 0; font-size: 44px; font-weight: 500; line-height: 1.1; }
+#bar {
+	width: min(320px, 100%);
+	height: 10px;
+	border: 2px solid var(--ink);
+	position: relative;
+	overflow: hidden;
+	box-sizing: border-box;
+}
+#bar i { position: absolute; left: 0; top: 0; bottom: 0; width: 0; background: var(--ink); }
+#label { margin: 0; font-size: 18px; color: var(--graphite); min-height: 1.3em; }
+#notice {
+	display: none;
+	max-width: 420px;
+	border: 2px solid var(--ink);
+	box-shadow: 6px 6px 0 var(--ink);
+	padding: 16px 20px;
+	font-size: 18px;
+	line-height: 1.35;
+	white-space: pre-line;
+}
+#status.failed #bar, #status.failed #label { display: none; }
+#status.failed #notice { display: block; }
+</style>
+<link id="-gd-engine-icon" rel="icon" type="image/png" href="index.icon.png" />
+<link rel="apple-touch-icon" href="index.apple-touch-icon.png"/>
+
+</head>
+<body>
+<canvas id="canvas">Your browser does not support the canvas tag.</canvas>
+<noscript>INK Sort needs JavaScript to run.</noscript>
+
+<div id="status">
+	<img src="index.icon.png" alt="">
+	<h1>INK Sort</h1>
+	<div id="bar"><i></i></div>
+	<p id="label">Loading…</p>
+	<div id="notice" role="alert"></div>
+</div>
+
+<script src="index.js"></script>
+<script>
+const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":1169120,"index.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+const GODOT_THREADS_ENABLED = false;
+const engine = new Engine(GODOT_CONFIG);
+
+(function () {
+	const status = document.getElementById('status');
+	const fill = document.querySelector('#bar i');
+	const label = document.getElementById('label');
+	const notice = document.getElementById('notice');
+	const mb = (n) => (n / 1048576).toFixed(0);
+
+	function fail(err) {
+		console.error(err);
+		const text = err instanceof Error ? err.message : (typeof err === 'string' ? err : 'Something went wrong while loading.');
+		notice.textContent = text;
+		status.classList.add('failed');
+	}
+
+	const missing = Engine.getMissingFeatures({ threads: GODOT_THREADS_ENABLED });
+	if (missing.length !== 0) {
+		fail('This browser can\'t run INK Sort.\nMissing: ' + missing.join(', ') + '\nTry a recent Chrome, Firefox or Safari.');
+		return;
+	}
+
+	engine.startGame({
+		onProgress: function (current, total) {
+			if (current > 0 && total > 0) {
+				fill.style.width = (100 * current / total).toFixed(1) + '%';
+				label.textContent = 'Loading… ' + mb(current) + ' of ' + mb(total) + ' MB';
+			}
+		},
+	}).then(() => status.remove(), fail);
+}());
+</script>
+</body>
+</html>
+
