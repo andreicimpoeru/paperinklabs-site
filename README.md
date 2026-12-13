@@ -4,8 +4,8 @@ Static site for paperink labs, served by GitHub Pages at https://paperinklabs.co
 
 - `index.html`, `privacy.html`: pages (privacy is linked from store listings, keep the URL stable).
 - `style.css`: tokens and components, same rules as the INK Sort style guide: grays on the 16-level e-ink grid, hard ink-block shadows, no motion.
-- `theme.js`: light/dark (follows the device, toggle remembered per browser).
-- `logo.svg`, `favicon.svg`: the mark. `logo-options.html`: the options it was picked from.
+- `theme.js`: dark by default, light/dark toggle remembered per browser.
+- `logo.svg` (light), `logo-dark.svg`, `favicon.svg`: the "paper[ink] labs" wordmark as outlines, built by `tools/make_logo.py`. `logo-options.html`: the options it was picked from (F).
 - `fonts/PlaypenSans.woff2`: Latin subset of Playpen Sans (SIL OFL, `fonts/OFL.txt`), self-hosted so the site loads nothing from third parties.
 - `CNAME`: custom domain for GitHub Pages.
 

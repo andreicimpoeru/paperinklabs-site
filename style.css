@@ -10,27 +10,21 @@
 }
 
 :root {
-  color-scheme: light;
-  --ink: #000000;      /* text, borders, marks */
-  --graphite: #555555; /* secondary text (darkest gray that still differs from black on e-ink) */
-  --pencil: #aaaaaa;   /* rules, dashed borders */
-  --wash: #cccccc;     /* quiet fills */
-  --paper: #ffffff;    /* background */
+  /* Dark is the default: white ink on black paper. Grays flip on the same grid; #333 is
+     avoided because e-ink panels render it the same as black. */
+  color-scheme: dark;
+  --ink: #ffffff;      /* text, borders, marks */
+  --graphite: #aaaaaa; /* secondary text */
+  --pencil: #777777;   /* rules, dashed borders */
+  --wash: #555555;     /* quiet fills */
+  --paper: #000000;    /* background */
   --hand: "Playpen Sans", cursive;
   --text: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 }
-
-/* Dark = white ink on black paper. Grays flip on the same grid; #333 is avoided because
-   e-ink panels render it the same as black. */
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    color-scheme: dark;
-    --ink: #ffffff; --graphite: #aaaaaa; --pencil: #777777; --wash: #555555; --paper: #000000;
-  }
-}
-:root[data-theme="dark"] {
-  color-scheme: dark;
-  --ink: #ffffff; --graphite: #aaaaaa; --pencil: #777777; --wash: #555555; --paper: #000000;
+/* Light: black ink on white paper (#555 is the darkest gray that still differs from black on e-ink). */
+:root[data-theme="light"] {
+  color-scheme: light;
+  --ink: #000000; --graphite: #555555; --pencil: #aaaaaa; --wash: #cccccc; --paper: #ffffff;
 }
 
 *, *::before, *::after { box-sizing: border-box; transition: none !important; animation: none !important; }
@@ -60,8 +54,7 @@ a:hover { text-decoration-thickness: 4px; }
 header { border-bottom: 4px solid var(--ink); }
 header .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 88px; }
 .brand { display: flex; align-items: center; gap: 12px; font-size: 28px; text-decoration: none; white-space: nowrap; }
-.brand svg { width: 44px; height: 44px; flex: none; }
-.brand i { font-style: normal; font-weight: 400; color: var(--graphite); }
+.brand svg { height: 44px; width: 200px; flex: none; }
 
 /* ── buttons: solid ink-block shadow, inverted when pressed */
 .btn {
@@ -79,7 +72,7 @@ header .wrap { display: flex; align-items: center; justify-content: space-betwee
 .icon-btn { padding: 0; width: 48px; }
 
 /* ── hero */
-.hero { padding: 72px 0 64px; }
+.hero { padding: 56px 0 40px; }
 .hero h1 { margin-bottom: 20px; }
 .hero .lede { font-size: 23px; max-width: 34em; }
 
@@ -104,7 +97,7 @@ section { padding: 0 0 64px; }
 }
 
 /* ── long-form pages (privacy) */
-.doc { padding: 56px 0 64px; }
+.doc { padding-top: 56px; padding-bottom: 64px; }
 .doc h1 { font-size: clamp(36px, 7vw, 52px); margin-bottom: 8px; }
 .doc h2 { font-size: 26px; border-bottom-width: 3px; margin: 40px 0 16px; }
 .doc ul { padding-left: 22px; }
@@ -116,13 +109,9 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 12px 28px; align-items: cent
 footer nav { display: flex; flex-wrap: wrap; gap: 12px 24px; }
 
 /* Theme toggle shows the icon of the theme it switches TO. */
-.theme-toggle .moon { display: inline; } .theme-toggle .sun { display: none; }
-:root[data-theme="dark"] .theme-toggle .moon { display: none; }
-:root[data-theme="dark"] .theme-toggle .sun { display: inline; }
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) .theme-toggle .moon { display: none; }
-  :root:not([data-theme="light"]) .theme-toggle .sun { display: inline; }
-}
+.theme-toggle .moon { display: none; } .theme-toggle .sun { display: inline; }
+:root[data-theme="light"] .theme-toggle .moon { display: inline; }
+:root[data-theme="light"] .theme-toggle .sun { display: none; }
 
 @media print {
   .theme-toggle { display: none; }
