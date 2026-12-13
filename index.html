@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>paperink labs</title>
+<meta name="description" content="Calm games and apps made for e-ink screens: black ink, white paper, no animation.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/PlaypenSans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script src="theme.js"></script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="logo" viewBox="0 0 48 48">
+    <path d="M10 5H29L38 14V43H10Z" fill="var(--paper)" stroke="var(--ink)" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M29 5V14H38" fill="none" stroke="var(--ink)" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M24 19C24 19 17 27 17 31.5A7 7 0 0 0 31 31.5C31 27 24 19 24 19Z" fill="var(--ink)"/>
+  </symbol>
+  <symbol id="moon" viewBox="0 0 48 48"><path d="M38 30A16 16 0 0 1 18 10 16 16 0 1 0 38 30Z" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/></symbol>
+  <symbol id="sun" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"><circle cx="24" cy="24" r="8"/><path d="M24 4v6M24 38v6M4 24h6M38 24h6M10 10l4 4M34 34l4 4M10 38l4-4M34 14l4-4"/></g></symbol>
+</svg>
+
+<header>
+  <div class="wrap">
+    <a class="brand" href="./"><svg aria-hidden="true"><use href="#logo"/></svg><span>paperink <i>labs</i></span></a>
+    <button class="btn icon-btn theme-toggle" type="button" onclick="toggleTheme()" aria-label="Switch light or dark">
+      <svg class="moon" aria-hidden="true"><use href="#moon"/></svg><svg class="sun" aria-hidden="true"><use href="#sun"/></svg>
+    </button>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="hero">
+    <h1>Calm software for paper-like screens.</h1>
+    <p class="lede">We make games and apps for e-ink tablets and readers. Black ink on white paper, nothing that moves unless you touch it.</p>
+  </div>
+
+  <section aria-labelledby="how">
+    <h2 id="how">Made for e-ink</h2>
+    <div class="grid">
+      <div class="card"><h3>Still by default</h3><p>No animations, spinners or loops. Each tap is one clean redraw, so there is no ghosting and the battery lasts.</p></div>
+      <div class="card"><h3>Ink, not color</h3><p>Pure black, white and a few grays tuned to the panel. Things differ by shape and pattern, never by hue.</p></div>
+      <div class="card"><h3>Big and quiet</h3><p>Large touch targets and clear type. No timers, ads or pressure. Everything works offline.</p></div>
+    </div>
+  </section>
+
+  <section aria-labelledby="projects">
+    <h2 id="projects">Projects</h2>
+    <article class="project">
+      <img src="images/ink-sort.png" width="112" height="112" alt="INK Sort app icon">
+      <div>
+        <h3>INK Sort</h3>
+        <span class="tag">Coming soon to Android</span>
+        <p>A calm sorting puzzle: pour letters of ink between bottles until each holds just one kind.</p>
+        <ul>
+          <li>1300 levels, each one checked to be solvable</li>
+          <li>Hints, rewinds and undo, no timer</li>
+          <li>Fully offline, no account, no tracking</li>
+        </ul>
+        <div class="links"><a href="privacy.html">Privacy policy</a></div>
+      </div>
+    </article>
+  </section>
+
+  <section aria-labelledby="contact">
+    <h2 id="contact">Say hello</h2>
+    <p>Ideas, bugs, a device we should test on? Write to us.</p>
+    <a class="btn" href="mailto:hello@paperinklabs.com">hello@paperinklabs.com</a>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 paperink labs</span>
+    <nav><a href="privacy.html">Privacy</a><a href="mailto:hello@paperinklabs.com">Contact</a></nav>
+  </div>
+</footer>
+</body>
+</html>

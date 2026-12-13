@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Logo Options</title>
+<style>
+@font-face{font-family:"Playpen Sans";src:url("fonts/PlaypenSans.woff2") format("woff2");font-weight:100 800;font-display:block}
+:root{--ink:#000;--graphite:#555;--pencil:#aaa;--wash:#ccc;--paper:#fff}
+*{box-sizing:border-box}
+html,body{margin:0;background:#fff;color:#000}
+body{font:16px/1.5 system-ui,sans-serif;padding:24px 16px 64px}
+main{max-width:1100px;margin:0 auto}
+h1{font:700 44px/1.1 "Playpen Sans",cursive;margin:0 0 4px}
+.sub{color:#555;margin:0 0 32px}
+.opt{border:4px solid #000;border-radius:8px;margin:0 0 32px;display:grid;grid-template-columns:1fr 1fr}
+@media (max-width:760px){.opt{grid-template-columns:1fr}}
+.head{grid-column:1/-1;border-bottom:4px solid #000;padding:12px 20px;display:flex;gap:16px;align-items:baseline;flex-wrap:wrap}
+.head b{font:700 28px/1 "Playpen Sans",cursive}
+.head span{color:#555}
+.side{padding:28px 20px;display:flex;flex-direction:column;gap:28px;align-items:center}
+.side.light{--ink:#000;--graphite:#555;--wash:#ccc;--paper:#fff;background:#fff;color:#000}
+.side.dark{--ink:#fff;--graphite:#aaa;--wash:#555;--paper:#000;background:#000;color:#fff}
+.big{width:160px;height:160px}
+.lock{display:flex;align-items:center;gap:14px}
+.lock svg{width:56px;height:56px}
+.word{font:700 38px/1 "Playpen Sans",cursive;letter-spacing:-.5px;white-space:nowrap}
+.word i{font-style:normal;font-weight:400;color:var(--graphite)}
+.sizes{display:flex;gap:18px;align-items:flex-end}
+.sizes svg:nth-child(1){width:48px;height:48px}
+.sizes svg:nth-child(2){width:32px;height:32px}
+.sizes svg:nth-child(3){width:16px;height:16px}
+.wm{font:700 52px/1 "Playpen Sans",cursive;display:flex;align-items:stretch;white-space:nowrap}
+.wm .a{padding:6px 10px 10px 0}
+.wm .b{background:var(--ink);color:var(--paper);padding:6px 12px 10px;border-radius:6px}
+.wm small{font-size:.5em;font-weight:400;color:var(--graphite);align-self:flex-end;padding:0 0 12px 10px}
+.wm.sm{font-size:30px}
+svg{display:block}
+.note{grid-column:1/-1;border-top:2px solid #000;padding:10px 20px;font-size:14px}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <!-- A · Page & drop: a sheet with a folded corner and one ink drop -->
+    <symbol id="a" viewBox="0 0 48 48">
+      <path d="M10 5H29L38 14V43H10Z" fill="var(--paper)" stroke="var(--ink)" stroke-width="4" stroke-linejoin="round"/>
+      <path d="M29 5V14H38" fill="none" stroke="var(--ink)" stroke-width="4" stroke-linejoin="round"/>
+      <path d="M24 19C24 19 17 27 17 31.5A7 7 0 0 0 31 31.5C31 27 24 19 24 19Z" fill="var(--ink)"/>
+    </symbol>
+    <!-- B · Ink stamp: the style guide's ink-block button, with a drop -->
+    <symbol id="b" viewBox="0 0 48 48">
+      <rect x="9" y="9" width="35" height="35" rx="4" fill="var(--ink)"/>
+      <rect x="4" y="4" width="35" height="35" rx="4" fill="var(--paper)" stroke="var(--ink)" stroke-width="4"/>
+      <path d="M21.5 11C21.5 11 13.5 20.5 13.5 25.5A8 8 0 0 0 29.5 25.5C29.5 20.5 21.5 11 21.5 11Z" fill="var(--ink)"/>
+    </symbol>
+    <!-- C · Nib: a fountain-pen nib, slit and breather hole -->
+    <symbol id="c" viewBox="0 0 48 48">
+      <path d="M16 4H32V13L38 23L24 44L10 23L16 13Z" fill="var(--paper)" stroke="var(--ink)" stroke-width="4" stroke-linejoin="round"/>
+      <path d="M16 13H32" stroke="var(--ink)" stroke-width="4" stroke-linecap="round"/>
+      <path d="M24 30V42" stroke="var(--ink)" stroke-width="3" stroke-linecap="round"/>
+      <circle cx="24" cy="25" r="3.5" fill="var(--ink)"/>
+    </symbol>
+    <!-- D · Drop on a line: ink resting on a ruled notebook line -->
+    <symbol id="d" viewBox="0 0 48 48">
+      <path d="M24 5C24 5 12 19 12 27A12 12 0 0 0 36 27C36 19 24 5 24 5Z" fill="var(--ink)"/>
+      <path d="M19 28A6 6 0 0 0 23 33" fill="none" stroke="var(--paper)" stroke-width="3" stroke-linecap="round"/>
+      <path d="M5 44H43" stroke="var(--ink)" stroke-width="4" stroke-linecap="round"/>
+    </symbol>
+    <!-- E · Corner: a page corner peeled back, half paper half ink -->
+    <symbol id="e" viewBox="0 0 48 48">
+      <path d="M6 6H42V42H6Z" fill="var(--paper)" stroke="var(--ink)" stroke-width="4" stroke-linejoin="round"/>
+      <path d="M42 22L22 42H42Z" fill="var(--ink)" stroke="var(--ink)" stroke-width="4" stroke-linejoin="round"/>
+      <path d="M13 15H33M13 23H27M13 31H19" stroke="var(--graphite)" stroke-width="4" stroke-linecap="round"/>
+    </symbol>
+  </defs>
+</svg>
+
+<main>
+<h1>paperink labs · logo options</h1>
+<p class="sub">Each option is shown on paper (light) and on ink (dark), with the wordmark and at 48 / 32 / 16 px, which is the browser-tab size. Pure black, white and grays from the 16-level e-ink grid only.</p>
+
+<div id="list"></div>
+
+<section class="opt">
+  <div class="head"><b>F · Wordmark only</b><span>no symbol: "ink" is printed in reverse, like a block of ink on the page</span></div>
+  <div class="side light">
+    <div class="wm"><span class="a">paper</span><span class="b">ink</span><small>labs</small></div>
+    <div class="wm sm"><span class="b">ink</span></div>
+  </div>
+  <div class="side dark">
+    <div class="wm"><span class="a">paper</span><span class="b">ink</span><small>labs</small></div>
+    <div class="wm sm"><span class="b">ink</span></div>
+  </div>
+  <div class="note">Favicon would be the small "ink" block. Most "typographic", needs no symbol, but is less recognizable at very small sizes.</div>
+</section>
+</main>
+
+<script>
+const OPTS=[
+ ["a","A · Page & drop","a sheet of paper with one drop of ink: says exactly what the name says","Clearest match to the name. Reads well at 16 px. My recommendation."],
+ ["b","B · Ink stamp","a raised square with a solid ink-block shadow, around a drop","Uses the same hard offset shadow as the site's buttons and cards, so the brand and the UI feel like one thing. Strong as an app-store developer icon."],
+ ["c","C · Nib","a fountain-pen nib: writing, ink, craft","Classic and calm, but pen nibs are a common motif (stationery brands, writing apps)."],
+ ["d","D · Drop on a line","a single ink drop resting on a notebook rule","The simplest mark. Very bold at small sizes, but a lone drop is generic on its own."],
+ ["e","E · Corner","a page whose corner is turned to ink","Abstract, reads like an e-reader page turn. Lines inside get lost at 16 px."],
+];
+const word='<div class="word">paperink <i>labs</i></div>';
+const use=(id,c="")=>`<svg class="${c}" viewBox="0 0 48 48"><use href="#${id}"/></svg>`;
+const side=(id,mode)=>`<div class="side ${mode}">${use(id,"big")}<div class="lock">${use(id)}${word}</div><div class="sizes">${use(id)}${use(id)}${use(id)}</div></div>`;
+document.getElementById("list").innerHTML=OPTS.map(([id,t,s,n])=>
+ `<section class="opt"><div class="head"><b>${t}</b><span>${s}</span></div>${side(id,"light")}${side(id,"dark")}<div class="note">${n}</div></section>`).join("");
+</script>
+</body>
+</html>

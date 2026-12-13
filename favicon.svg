@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48">
+  <style>.p{fill:#fff;stroke:#000}.d{fill:#000}@media (prefers-color-scheme:dark){.p{fill:#000;stroke:#fff}.d{fill:#fff}}</style>
+  <path class="p" d="M10 5H29L38 14V43H10Z" stroke-width="4" stroke-linejoin="round"/>
+  <path class="p" d="M29 5V14H38" style="fill:none" stroke-width="4" stroke-linejoin="round"/>
+  <path class="d" d="M24 19C24 19 17 27 17 31.5A7 7 0 0 0 31 31.5C31 27 24 19 24 19Z"/>
+</svg>

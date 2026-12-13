@@ -1,0 +1,130 @@
+/* paperink labs: ink on paper.
+   Every gray sits on the 16-level e-ink grid (multiples of 0x11), so panels never dither.
+   No gradients, blur, transparency, transitions or animation: each page is one clean redraw. */
+
+@font-face {
+  font-family: "Playpen Sans";
+  src: url("fonts/PlaypenSans.woff2") format("woff2");
+  font-weight: 100 800;
+  font-display: block; /* draw text once in its final font, not twice (each swap is an e-ink refresh) */
+}
+
+:root {
+  color-scheme: light;
+  --ink: #000000;      /* text, borders, marks */
+  --graphite: #555555; /* secondary text (darkest gray that still differs from black on e-ink) */
+  --pencil: #aaaaaa;   /* rules, dashed borders */
+  --wash: #cccccc;     /* quiet fills */
+  --paper: #ffffff;    /* background */
+  --hand: "Playpen Sans", cursive;
+  --text: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+/* Dark = white ink on black paper. Grays flip on the same grid; #333 is avoided because
+   e-ink panels render it the same as black. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --ink: #ffffff; --graphite: #aaaaaa; --pencil: #777777; --wash: #555555; --paper: #000000;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --ink: #ffffff; --graphite: #aaaaaa; --pencil: #777777; --wash: #555555; --paper: #000000;
+}
+
+*, *::before, *::after { box-sizing: border-box; transition: none !important; animation: none !important; }
+html { background: var(--paper); }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 19px/1.6 var(--text);
+  -webkit-text-size-adjust: 100%;
+}
+.wrap { max-width: 760px; margin: 0 auto; padding: 0 24px; }
+
+h1, h2, h3, .brand { font-family: var(--hand); font-weight: 700; line-height: 1.15; margin: 0; }
+h1 { font-size: clamp(40px, 8vw, 64px); letter-spacing: -0.5px; }
+h2 { font-size: 34px; padding-bottom: 8px; border-bottom: 4px solid var(--ink); margin: 0 0 24px; }
+h3 { font-size: 26px; }
+p { margin: 0 0 16px; }
+.muted { color: var(--graphite); }
+
+/* Links are underlined, never told apart by colour. Focus is a solid ink ring. */
+a { color: var(--ink); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 3px; }
+a:hover { text-decoration-thickness: 4px; }
+:focus-visible { outline: 4px solid var(--ink); outline-offset: 4px; }
+
+/* ── header */
+header { border-bottom: 4px solid var(--ink); }
+header .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 88px; }
+.brand { display: flex; align-items: center; gap: 12px; font-size: 28px; text-decoration: none; white-space: nowrap; }
+.brand svg { width: 44px; height: 44px; flex: none; }
+.brand i { font-style: normal; font-weight: 400; color: var(--graphite); }
+
+/* ── buttons: solid ink-block shadow, inverted when pressed */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+  min-height: 48px; min-width: 48px; padding: 0 20px;
+  font: 500 20px/1 var(--hand);
+  color: var(--ink); background: var(--paper);
+  border: 3px solid var(--ink); border-radius: 6px;
+  box-shadow: 4px 4px 0 var(--ink);
+  text-decoration: none; cursor: pointer;
+}
+.btn:hover { text-decoration: none; }
+.btn:active { background: var(--ink); color: var(--paper); box-shadow: none; transform: translate(4px, 4px); }
+.btn svg { width: 24px; height: 24px; }
+.icon-btn { padding: 0; width: 48px; }
+
+/* ── hero */
+.hero { padding: 72px 0 64px; }
+.hero h1 { margin-bottom: 20px; }
+.hero .lede { font-size: 23px; max-width: 34em; }
+
+section { padding: 0 0 64px; }
+
+/* ── principles */
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 20px; }
+.card { border: 3px solid var(--ink); border-radius: 6px; padding: 20px; }
+.card h3 { font-size: 22px; margin-bottom: 8px; }
+.card p { margin: 0; font-size: 17px; }
+
+/* ── projects */
+.project { display: grid; grid-template-columns: 112px 1fr; gap: 24px; align-items: start;
+  border: 3px solid var(--ink); border-radius: 6px; padding: 24px; box-shadow: 6px 6px 0 var(--ink); }
+.project img { width: 112px; height: 112px; display: block; border-radius: 24px; background: #fff; }
+.project h3 { margin-bottom: 4px; }
+.tag { display: inline-block; font: 500 15px/1 var(--hand); padding: 6px 10px; border: 2px dashed var(--ink); border-radius: 4px; margin-bottom: 12px; }
+.project ul { margin: 0 0 16px; padding-left: 20px; }
+.project .links { display: flex; flex-wrap: wrap; gap: 16px; }
+@media (max-width: 560px) {
+  .project { grid-template-columns: 1fr; }
+}
+
+/* ── long-form pages (privacy) */
+.doc { padding: 56px 0 64px; }
+.doc h1 { font-size: clamp(36px, 7vw, 52px); margin-bottom: 8px; }
+.doc h2 { font-size: 26px; border-bottom-width: 3px; margin: 40px 0 16px; }
+.doc ul { padding-left: 22px; }
+.doc li { margin-bottom: 8px; }
+
+/* ── footer */
+footer { border-top: 4px solid var(--ink); padding: 28px 0 48px; font-size: 16px; }
+footer .wrap { display: flex; flex-wrap: wrap; gap: 12px 28px; align-items: center; justify-content: space-between; }
+footer nav { display: flex; flex-wrap: wrap; gap: 12px 24px; }
+
+/* Theme toggle shows the icon of the theme it switches TO. */
+.theme-toggle .moon { display: inline; } .theme-toggle .sun { display: none; }
+:root[data-theme="dark"] .theme-toggle .moon { display: none; }
+:root[data-theme="dark"] .theme-toggle .sun { display: inline; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .theme-toggle .moon { display: none; }
+  :root:not([data-theme="light"]) .theme-toggle .sun { display: inline; }
+}
+
+@media print {
+  .theme-toggle { display: none; }
+  .btn, .project { box-shadow: none; }
+}
