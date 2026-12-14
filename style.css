@@ -84,22 +84,30 @@ section { padding: 0 0 64px; }
 .card h3 { font-size: 22px; margin-bottom: 8px; }
 .card p { margin: 0; font-size: 17px; }
 
-/* ── projects */
-.project { display: grid; grid-template-columns: 112px 1fr; gap: 24px; align-items: start;
-  border: 3px solid var(--ink); border-radius: 6px; padding: 24px; box-shadow: 6px 6px 0 var(--ink); }
-.project > img { width: 112px; height: 112px; display: block; border-radius: 24px; background: #fff; }
-.project h3 { margin-bottom: 4px; }
-.tag { display: inline-block; font: 500 15px/1 var(--hand); padding: 6px 10px; border: 2px dashed var(--ink); border-radius: 4px; margin-bottom: 12px; }
-.project > div > ul { margin: 0 0 16px; padding-left: 20px; }
-.project .links { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 24px; }
-/* Screenshots: the game is always paper-white, so each sits in an ink frame in both themes. */
-.project .shots { grid-column: 1 / -1; list-style: none; margin: 8px 0 0; padding: 0;
-  display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
-.project .shots a { display: block; border: 3px solid var(--ink); border-radius: 6px; overflow: hidden; background: #fff; }
-.project .shots img { display: block; width: 100%; height: auto; }
-@media (max-width: 560px) {
-  .project { grid-template-columns: 1fr; }
-  .project .shots { gap: 12px; }
+/* ── featured game: a paper-white poster in both themes (the game itself is always paper-white),
+   wider than the text column, like the INK Sort link-preview card. */
+.feature { width: min(1040px, 100vw - 48px); margin-left: 50%; transform: translateX(-50%); }
+.poster { --ink: #000000; --graphite: #555555; --paper: #ffffff; /* always light inside */
+  display: grid; grid-template-columns: 1fr minmax(0, 340px); gap: 48px; align-items: center;
+  background: var(--paper); color: var(--ink); border: 8px solid #000; padding: 48px 56px; }
+.poster-icon { display: block; width: 120px; height: 120px; margin-bottom: 24px; }
+.poster h2 { font-size: clamp(56px, 9vw, 92px); font-weight: 600; line-height: 1; border: 0; padding: 0; margin: 0 0 20px; }
+.poster-lede { font: 500 clamp(24px, 3.4vw, 34px)/1.25 var(--hand); margin-bottom: 16px; }
+.poster p:not(.poster-lede) { color: var(--graphite); font-size: 18px; }
+.poster .links { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 20px; margin-top: 24px; }
+.poster .tag { margin: 0; }
+.poster-shot { display: block; border: 4px solid #000; box-shadow: 10px 10px 0 #000; background: #fff; }
+.poster-shot img { display: block; width: 100%; height: auto; }
+.tag { display: inline-block; font: 500 15px/1 var(--hand); padding: 6px 10px; border: 2px dashed currentColor; border-radius: 4px; }
+/* More screenshots under the poster: ink frames that follow the page theme. */
+.feature .shots { list-style: none; max-width: 760px; margin: 32px auto 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+.feature .shots a { display: block; border: 3px solid var(--ink); overflow: hidden; background: #fff; }
+.feature .shots img { display: block; width: 100%; height: auto; }
+@media (max-width: 760px) {
+  .poster { grid-template-columns: 1fr; padding: 28px 24px 36px; border-width: 6px; gap: 32px; }
+  .poster-icon { width: 96px; height: 96px; }
+  .poster-shot { width: min(100%, 360px); justify-self: center; }
+  .feature .shots { gap: 12px; }
 }
 
 /* ── long-form pages (privacy) */
@@ -121,5 +129,5 @@ footer nav { display: flex; flex-wrap: wrap; gap: 12px 24px; }
 
 @media print {
   .theme-toggle { display: none; }
-  .btn, .project { box-shadow: none; }
+  .btn, .poster-shot { box-shadow: none; }
 }
