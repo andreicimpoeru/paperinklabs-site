@@ -3,8 +3,35 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1.0">
-<title>INK Sort</title>
-<meta name="description" content="A calm sorting puzzle for e-ink screens: pour letters of ink between bottles until each holds just one kind.">
+<title>INK Sort · play the e-ink liquid sort puzzle free in your browser</title>
+<meta name="description" content="Play INK Sort free in your browser: a calm black-and-white liquid sort puzzle made for e-ink screens. Pour letters of ink between bottles until each holds one kind. 1300 levels, hints, undo, no timer.">
+<link rel="canonical" href="https://paperinklabs.com/ink-sort/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="paperink labs">
+<meta property="og:url" content="https://paperinklabs.com/ink-sort/">
+<meta property="og:title" content="INK Sort · a calm liquid sort puzzle for e-ink">
+<meta property="og:description" content="Pour letters of ink between bottles until each holds one kind. 1300 levels, no timer. Play free in your browser.">
+<meta property="og:image" content="https://paperinklabs.com/images/social-ink-sort.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="INK Sort app icon and a level in play: bottles of Greek letters and a hint arrow">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "VideoGame",
+  "@id": "https://paperinklabs.com/ink-sort/#game",
+  "name": "INK Sort",
+  "url": "https://paperinklabs.com/ink-sort/",
+  "description": "A calm liquid sort puzzle made for e-ink screens: pour letters of ink between bottles until each holds just one kind. 1300 levels, hints and undo, no timer, fully offline.",
+  "image": "https://paperinklabs.com/images/social-ink-sort.png",
+  "genre": ["Puzzle", "Sorting puzzle"],
+  "gamePlatform": ["Web browser", "Android"],
+  "playMode": "SinglePlayer",
+  "inLanguage": "en",
+  "publisher": { "@type": "Organization", "@id": "https://paperinklabs.com/#org", "name": "paperink labs", "url": "https://paperinklabs.com/" }
+}
+</script>
 <meta name="theme-color" content="#ffffff">
 <link rel="icon" href="index.icon.png">
 <script>
@@ -62,6 +89,7 @@ body {
 	box-sizing: border-box;
 }
 #bar i { position: absolute; left: 0; top: 0; bottom: 0; width: 0; background: var(--ink); }
+#tagline { margin: -12px 0 0; max-width: 420px; font-size: 20px; line-height: 1.3; }
 #label { margin: 0; font-size: 18px; color: var(--graphite); min-height: 1.3em; }
 #notice {
 	display: none;
@@ -84,11 +112,12 @@ body {
 </head>
 <body>
 <canvas id="canvas">Your browser does not support the canvas tag.</canvas>
-<noscript>INK Sort needs JavaScript to run.</noscript>
+<noscript><p>INK Sort is a calm liquid sort puzzle made for e-ink screens: pour letters of ink between bottles until each holds just one kind. 1300 levels, hints and undo, no timer. It needs JavaScript to run in the browser. More at <a href="https://paperinklabs.com/">paperinklabs.com</a>.</p></noscript>
 
 <div id="status">
 	<img src="index.icon.png" alt="">
 	<h1>INK Sort</h1>
+	<p id="tagline">A calm liquid sort puzzle made for e-ink screens.</p>
 	<div id="bar"><i></i></div>
 	<p id="label">Loading…</p>
 	<div id="notice" role="alert"></div>
