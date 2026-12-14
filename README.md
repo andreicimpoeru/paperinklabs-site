@@ -2,7 +2,7 @@
 
 Static site for paperink labs, served by GitHub Pages at https://paperinklabs.com.
 
-- `index.html`, `privacy.html`: pages (privacy is linked from store listings, keep the URL stable).
+- `index.html`, `privacy.html`, `games/ink-sort/` (INK Sort info page: how to play, levels, e-ink, FAQ; uses `../../` paths): pages (privacy is linked from store listings, keep the URL stable).
 - `style.css`: tokens and components, same rules as the INK Sort style guide: grays on the 16-level e-ink grid, hard ink-block shadows, no motion.
 - `theme.js`: dark by default, light/dark toggle remembered per browser.
 - `logo.svg` (light), `logo-dark.svg`, `favicon.svg`: the "paper[ink] labs" wordmark as outlines, built by `tools/make_logo.py`. `logo-options.html`: the options it was picked from (F).
