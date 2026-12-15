@@ -2,7 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- minimum-scale: after a turn or resize, mobile browsers zoom out to fit the old wide canvas and then report that width. Pinch-zoom in still works. -->
+<meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0">
 <!-- No user-scalable=no (an accessibility fail); body {touch-action: none} already keeps pinch and double-tap from zooming the game. -->
 <title>INK Sort · play the e-ink liquid sort puzzle free in your browser</title>
 <meta name="description" content="Play INK Sort free in your browser: a calm black-and-white liquid sort puzzle made for e-ink screens. Pour letters of ink between bottles until each holds one kind. 1300 levels, hints, undo, no timer.">
@@ -126,7 +127,7 @@ body {
 
 <script src="index.js"></script>
 <script>
-const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":1181388,"index.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":1452968,"index.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
 const GODOT_THREADS_ENABLED = false;
 const engine = new Engine(GODOT_CONFIG);
 
