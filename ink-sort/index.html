@@ -125,9 +125,31 @@ body {
 	<div id="notice" role="alert"></div>
 </div>
 
+<script>
+// Full screen, used by scripts/fullscreen.gd. Not Godot's own: that can't leave full screen in
+// browsers that only have the webkit-prefixed commands (iPads before 16.4).
+window.inkFullscreen = (function () {
+	const d = document, page = d.documentElement;
+	const enter = page.requestFullscreen || page.webkitRequestFullscreen;
+	const exit = d.exitFullscreen || d.webkitExitFullscreen || d.webkitCancelFullScreen;
+	const isOn = () => (d.fullscreenElement || d.webkitFullscreenElement ? 1 : 0);
+	return {
+		available: () => (enter && exit && (d.fullscreenEnabled || d.webkitFullscreenEnabled) ? 1 : 0),
+		isOn,
+		toggle() {
+			const done = isOn() ? exit.call(d) : enter.call(page);
+			if (done && done.catch) done.catch((e) => console.warn('Full screen: ' + e.message));
+		},
+		onChange(fn) {
+			d.addEventListener('fullscreenchange', fn);
+			d.addEventListener('webkitfullscreenchange', fn);
+		},
+	};
+}());
+</script>
 <script src="index.js"></script>
 <script>
-const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":1452968,"index.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":1456360,"index.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
 const GODOT_THREADS_ENABLED = false;
 const engine = new Engine(GODOT_CONFIG);
 
