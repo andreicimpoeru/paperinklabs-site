@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- minimum-scale: after a turn or resize, mobile browsers zoom out to fit the old wide canvas and then report that width. Pinch-zoom in still works. -->
+<meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0">
+<!-- No user-scalable=no (an accessibility fail); body {touch-action: none} already keeps pinch and double-tap from zooming the game. -->
+<title>INK Maze · play the maze game for kids free in your browser</title>
+<meta name="description" content="A calm black-and-white maze game for kids, made for e-ink screens. Pick an animal and drag it through the maze. No timer, no score.">
+<link rel="canonical" href="https://paperinklabs.com/ink-maze/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="paperink labs">
+<meta property="og:url" content="https://paperinklabs.com/ink-maze/">
+<meta property="og:title" content="INK Maze · a calm maze game for kids">
+<meta property="og:description" content="Pick an animal and help it through the maze. A new maze every time, no timer, no ads. Play free in your browser.">
+<meta property="og:image" content="https://paperinklabs.com/images/social-ink-maze.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="INK Maze app icon and a maze in play: a mouse on its way to the cheese">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "VideoGame",
+  "@id": "https://paperinklabs.com/ink-maze/#game",
+  "name": "INK Maze",
+  "url": "https://paperinklabs.com/ink-maze/",
+  "description": "A calm black-and-white maze game for kids, made for e-ink screens: pick an animal and drag it through the maze. Six sizes, a new maze every time, no timer, no score.",
+  "image": "https://paperinklabs.com/images/social-ink-maze.png",
+  "genre": ["Puzzle", "Maze"],
+  "gamePlatform": "Web browser",
+  "playMode": "SinglePlayer",
+  "audience": { "@type": "PeopleAudience", "audienceType": "Children" },
+  "inLanguage": "en",
+  "publisher": { "@type": "Organization", "@id": "https://paperinklabs.com/#org", "name": "paperink labs", "url": "https://paperinklabs.com/" }
+}
+</script>
+<!-- No statistics script here, unlike INK Sort: this is a kids' game and the site says it collects nothing. -->
+<meta name="theme-color" content="#ffffff">
+<link rel="preload" href="PlaypenSans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="index.icon.png">
+<script>
+// Godot only starts in a secure context: move plain-http visits to https (localhost is exempt).
+if (location.protocol === 'http:' && !['localhost', '127.0.0.1'].includes(location.hostname)) {
+	location.replace('https:' + location.href.slice(5));
+}
+</script>
+<style>
+/* E-ink loader: tokens from docs/style-guide.html. No motion except the progress fill. */
+/* Same font as the game, copied next to the page by tools/export_web.sh. */
+@font-face {
+	font-family: "Playpen Sans";
+	src: url("PlaypenSans.woff2") format("woff2");
+	font-weight: 100 800;
+	font-display: block;
+}
+:root {
+	--ink: #000000;
+	--graphite: #555555;
+	--paper: #ffffff;
+	--hand: "Playpen Sans", cursive;
+}
+html, body, #canvas { margin: 0; padding: 0; border: 0; }
+body {
+	background: var(--paper);
+	color: var(--ink);
+	overflow: hidden;
+	touch-action: none;
+}
+#canvas { display: block; }
+#canvas:focus { outline: none; }
+
+#status {
+	position: absolute;
+	inset: 0;
+	background: var(--paper);
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	gap: 24px;
+	padding: 0 16px;
+	font-family: var(--hand);
+	font-weight: 500;
+	text-align: center;
+}
+#status img { width: 112px; height: 112px; image-rendering: auto; }
+#status h1 { margin: 0; font-size: 44px; font-weight: 500; line-height: 1.1; }
+#bar {
+	width: min(320px, 100%);
+	height: 10px;
+	border: 2px solid var(--ink);
+	position: relative;
+	overflow: hidden;
+	box-sizing: border-box;
+}
+#bar i { position: absolute; left: 0; top: 0; bottom: 0; width: 0; background: var(--ink); }
+#tagline { margin: -12px 0 0; max-width: 420px; font-size: 20px; line-height: 1.3; }
+#label { margin: 0; font-size: 18px; color: var(--graphite); min-height: 1.3em; }
+#notice {
+	display: none;
+	max-width: 420px;
+	border: 2px solid var(--ink);
+	box-shadow: 6px 6px 0 var(--ink);
+	padding: 16px 20px;
+	font-size: 18px;
+	line-height: 1.35;
+	white-space: pre-line;
+}
+#status.failed #bar, #status.failed #label { display: none; }
+#status.failed #notice { display: block; }
+</style>
+<link id="-gd-engine-icon" rel="icon" type="image/png" href="index.icon.png" />
+<link rel="apple-touch-icon" href="index.apple-touch-icon.png"/>
+
+</head>
+<body>
+<canvas id="canvas">Your browser does not support the canvas tag.</canvas>
+<noscript><p>INK Maze: A calm black-and-white maze game for kids, made for e-ink screens. Pick an animal and drag it through the maze. No timer, no score. It needs JavaScript to run in the browser.</p></noscript>
+
+<div id="status">
+	<img src="index.icon.png" alt="">
+	<h1>INK Maze</h1>
+	<p id="tagline">A calm maze game for kids.</p>
+	<div id="bar"><i></i></div>
+	<p id="label">Loading…</p>
+	<div id="notice" role="alert"></div>
+</div>
+
+<script>
+// Full screen, used by scripts/fullscreen.gd. Not Godot's own: that can't leave full screen in
+// browsers that only have the webkit-prefixed commands (iPads before 16.4).
+window.inkFullscreen = (function () {
+	const d = document, page = d.documentElement;
+	const enter = page.requestFullscreen || page.webkitRequestFullscreen;
+	const exit = d.exitFullscreen || d.webkitExitFullscreen || d.webkitCancelFullScreen;
+	const isOn = () => (d.fullscreenElement || d.webkitFullscreenElement ? 1 : 0);
+	return {
+		available: () => (enter && exit && (d.fullscreenEnabled || d.webkitFullscreenEnabled) ? 1 : 0),
+		isOn,
+		toggle() {
+			const done = isOn() ? exit.call(d) : enter.call(page);
+			if (done && done.catch) done.catch((e) => console.warn('Full screen: ' + e.message));
+		},
+		onChange(fn) {
+			d.addEventListener('fullscreenchange', fn);
+			d.addEventListener('webkitfullscreenchange', fn);
+		},
+	};
+}());
+</script>
+<script src="index.js"></script>
+<script>
+const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":1052424,"index.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+// Keep only this game's own user:// folder, in a database of its own. By default every Godot game on
+// the site shares one, and a save here would undo or delete INK Sort progress made in another tab.
+// The folder is named after config/name in project.godot.
+GODOT_CONFIG.persistentPaths = ['/userfs/godot/app_userdata/INK Maze'];
+const GODOT_THREADS_ENABLED = false;
+const engine = new Engine(GODOT_CONFIG);
+
+(function () {
+	const status = document.getElementById('status');
+	const fill = document.querySelector('#bar i');
+	const label = document.getElementById('label');
+	const notice = document.getElementById('notice');
+	const mb = (n) => (n / 1048576).toFixed(0);
+
+	function fail(err) {
+		console.error(err);
+		const text = err instanceof Error ? err.message : (typeof err === 'string' ? err : 'Something went wrong while loading.');
+		notice.textContent = text;
+		status.classList.add('failed');
+	}
+
+	const missing = Engine.getMissingFeatures({ threads: GODOT_THREADS_ENABLED });
+	if (missing.length !== 0) {
+		fail('This browser can\'t run INK Maze.\nMissing: ' + missing.join(', ') + '\nTry a recent Chrome, Firefox or Safari.');
+		return;
+	}
+
+	engine.startGame({
+		onProgress: function (current, total) {
+			if (current > 0 && total > 0) {
+				fill.style.width = (100 * current / total).toFixed(1) + '%';
+				label.textContent = 'Loading… ' + mb(current) + ' of ' + mb(total) + ' MB';
+			}
+		},
+	}).then(() => status.remove(), fail);
+}());
+</script>
+</body>
+</html>
+

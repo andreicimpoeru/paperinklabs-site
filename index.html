@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>paperink labs · calm puzzle games for e-ink tablets</title>
-<meta name="description" content="Calm, offline puzzle games made for e-ink tablets and e-readers. Play INK Sort, a black-and-white liquid sort puzzle with 1300 levels, free in your browser.">
+<meta name="description" content="Calm, offline puzzle games made for e-ink tablets and e-readers. Play INK Sort, a black-and-white liquid sort puzzle with 1300 levels, or INK Maze, a maze game for kids, free in your browser.">
 <link rel="canonical" href="https://paperinklabs.com/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="paperink labs">
@@ -54,6 +54,38 @@
       "inLanguage": "en",
       "publisher": { "@id": "https://paperinklabs.com/#org" },
       "author": { "@id": "https://paperinklabs.com/#org" }
+    },
+    {
+      "@type": "VideoGame",
+      "@id": "https://paperinklabs.com/ink-maze/#game",
+      "name": "INK Maze",
+      "url": "https://paperinklabs.com/ink-maze/",
+      "description": "A calm black-and-white maze game for kids, made for e-ink screens: pick an animal and drag it through the maze. Six sizes, a new maze every time, no timer, no score.",
+      "image": "https://paperinklabs.com/images/social-ink-maze.png",
+      "screenshot": [
+        "https://paperinklabs.com/images/ink-maze/play.png",
+        "https://paperinklabs.com/images/ink-maze/animals.png",
+        "https://paperinklabs.com/images/ink-maze/small.png",
+        "https://paperinklabs.com/images/ink-maze/big.png",
+        "https://paperinklabs.com/images/ink-maze/sizes.png"
+      ],
+      "genre": [
+        "Puzzle",
+        "Maze"
+      ],
+      "gamePlatform": "Web browser",
+      "playMode": "SinglePlayer",
+      "audience": {
+        "@type": "PeopleAudience",
+        "audienceType": "Children"
+      },
+      "inLanguage": "en",
+      "publisher": {
+        "@id": "https://paperinklabs.com/#org"
+      },
+      "author": {
+        "@id": "https://paperinklabs.com/#org"
+      }
     }
   ]
 }
@@ -62,7 +94,7 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preload" href="fonts/PlaypenSans.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=5">
+<link rel="stylesheet" href="style.css?v=6">
 <script src="theme.js?v=4"></script>
 <!-- Anonymous, cookieless visit counts (Umami); counts only on paperinklabs.com. See privacy.html -->
 <script defer src="https://cloud.umami.is/script.js" data-website-id="62167478-5235-45a9-82ed-c23a990fc84f" data-domains="paperinklabs.com"></script>
@@ -105,6 +137,28 @@
       <li><a href="images/ink-sort/groups.png"><img src="images/ink-sort/groups.png" width="702" height="936" loading="lazy" alt="Level groups from 4 to 16 letters, each with a progress bar"></a></li>
       <li><a href="images/ink-sort/letters.png"><img src="images/ink-sort/letters.png" width="702" height="936" loading="lazy" alt="The 16 Greek letters used as liquids, with their names"></a></li>
     </ul>
+  </section>
+
+  <section aria-labelledby="kids">
+    <h2 id="kids">For kids</h2>
+    <p>Quiet games to hand to a child. No ads, no accounts, no timers, no scores and nothing to buy.</p>
+    <div class="feature">
+    <div class="poster wide">
+      <div class="poster-text">
+        <img class="poster-icon" src="images/ink-maze.png" width="120" height="120" alt="INK Maze app icon">
+        <h3 id="ink-maze">INK Maze</h3>
+        <p class="poster-lede">A calm maze game for kids, made for e-ink screens.</p>
+        <p>Pick an animal and drag it to what it is looking for. It stays on the path, so small hands can do it. Six sizes, and a new maze every time.</p>
+        <div class="links"><a class="btn" href="ink-maze/">Play free in your browser</a><a href="games/ink-maze/">How to play and FAQ</a></div>
+      </div>
+      <a class="poster-shot" href="images/ink-maze/play.png"><img src="images/ink-maze/play.png" width="1248" height="936" loading="lazy" alt="A maze in play: a mouse has left a dashed trail and is on its way to the cheese"></a>
+    </div>
+    <ul class="shots" aria-label="More INK Maze screenshots">
+      <li><a href="images/ink-maze/animals.png"><img src="images/ink-maze/animals.png" width="1248" height="936" loading="lazy" alt="The twelve characters to pick from, each shown with what it is looking for"></a></li>
+      <li><a href="images/ink-maze/small.png"><img src="images/ink-maze/small.png" width="936" height="702" loading="lazy" alt="A small 5 by 4 maze with a bunny looking for its carrot"></a></li>
+      <li><a href="images/ink-maze/big.png"><img src="images/ink-maze/big.png" width="936" height="702" loading="lazy" alt="The biggest maze, 21 by 16, with an owl looking for the moon"></a></li>
+    </ul>
+    </div>
   </section>
 
   <section aria-labelledby="how">
