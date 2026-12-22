@@ -36,6 +36,11 @@ body {
   font: 19px/1.6 var(--text);
   -webkit-text-size-adjust: 100%;
 }
+/* Tablets and desktops see the whole page at 70%, so more fits on a screen; phones keep full size.
+   vw units shrink with zoom too: divide by --zoom to get the real window width. */
+:root { --zoom: 1; }
+@media (min-width: 761px) { :root { --zoom: 0.7; } }
+body { zoom: var(--zoom); }
 .wrap { max-width: 760px; margin: 0 auto; padding: 0 24px; }
 
 h1, h2, h3, .brand { font-family: var(--hand); font-weight: 700; line-height: 1.15; margin: 0; }
@@ -86,7 +91,7 @@ section { padding: 0 0 64px; }
 
 /* ── featured game: a paper-white poster in both themes (the game itself is always paper-white),
    wider than the text column, like the INK Sort link-preview card. */
-.feature { width: min(1040px, 100vw - 48px); margin-left: 50%; transform: translateX(-50%); }
+.feature { width: min(1040px, 100vw / var(--zoom) - 48px); margin-left: 50%; transform: translateX(-50%); }
 .poster { --ink: #000000; --graphite: #555555; --paper: #ffffff; /* always light inside */
   display: grid; grid-template-columns: 1fr minmax(0, 340px); gap: 48px; align-items: center;
   background: var(--paper); color: var(--ink); border: 8px solid #000; padding: 48px 56px; }
@@ -95,7 +100,7 @@ section { padding: 0 0 64px; }
 /* Landscape games: a wider picture and a slightly smaller name beside it. */
 .poster.wide { grid-template-columns: 1fr minmax(0, 460px); gap: 40px; }
 .poster.wide h1, .poster.wide h3 { font-size: clamp(52px, 8vw, 80px); }
-@media (max-width: 1000px) {
+@media (max-width: 760px) {
   .poster.wide { grid-template-columns: 1fr; }
   .poster.wide .poster-shot { width: min(100% - 10px, 560px); }
 }
