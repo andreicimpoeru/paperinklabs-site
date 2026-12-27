@@ -125,6 +125,11 @@ section { padding: 0 0 64px; }
   .feature .shots { gap: 12px; }
 }
 
+/* Between games on the home page: an ink drop on a rule as wide as the posters. */
+.divider { display: flex; align-items: center; gap: 24px; width: min(1040px, 100vw / var(--zoom) - 48px); margin: 0 0 64px 50%; transform: translateX(-50%); }
+.divider::before, .divider::after { content: ""; flex: 1; border-top: 4px solid var(--ink); }
+.divider svg { width: 24px; height: 32px; flex: none; }
+
 /* ── game page */
 .shot-wide { display: block; border: 3px solid var(--ink); background: #fff; margin: 8px 0 24px; }
 .shot-wide img { display: block; width: 100%; height: auto; }
